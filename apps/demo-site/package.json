@@ -1,0 +1,10 @@
+{
+  "name": "@ai-support-widget/demo-site",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Demo customer website (ABC Hospital) for testing the AI support widget",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  }
+}

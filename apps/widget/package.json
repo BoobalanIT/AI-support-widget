@@ -1,0 +1,19 @@
+{
+  "name": "@ai-support-widget/widget",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Embeddable JavaScript chat widget SDK for AI Support Widget SaaS",
+  "main": "dist/widget.js",
+  "scripts": {
+    "build": "esbuild src/index.ts --bundle --format=iife --global-name=AISupportWidget --outfile=dist/widget.js --minify --sourcemap",
+    "dev": "esbuild src/index.ts --bundle --format=iife --global-name=AISupportWidget --outfile=dist/widget.js --sourcemap --watch",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@ai-support-widget/shared": "*"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "typescript": "^5.8.0"
+  }
+}

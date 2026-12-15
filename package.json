@@ -1,0 +1,30 @@
+{
+  "name": "ai-support-widget",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Multi-tenant AI customer support SaaS platform with RAG and an embeddable chat widget",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
+  },
+  "scripts": {
+    "dev:api": "npm --workspace=@ai-support-widget/api run start:dev",
+    "dev:dashboard": "npm --workspace=@ai-support-widget/dashboard run start",
+    "dev:demo": "npm --workspace=@ai-support-widget/demo-site run start",
+    "build:shared": "npm --workspace=@ai-support-widget/shared run build",
+    "build:api": "npm --workspace=@ai-support-widget/api run build",
+    "build:dashboard": "npm --workspace=@ai-support-widget/dashboard run build",
+    "build:widget": "npm --workspace=@ai-support-widget/widget run build",
+    "build": "npm run build:shared && npm run build:api && npm run build:dashboard && npm run build:widget",
+    "test:api": "npm --workspace=@ai-support-widget/api run test",
+    "test:dashboard": "npm --workspace=@ai-support-widget/dashboard run test -- --watch=false",
+    "infra:up": "docker compose up -d",
+    "infra:down": "docker compose down",
+    "infra:logs": "docker compose logs -f",
+    "infra:ps": "docker compose ps"
+  }
+}
