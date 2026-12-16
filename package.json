@@ -26,5 +26,8 @@
     "infra:down": "docker compose down",
     "infra:logs": "docker compose logs -f",
     "infra:ps": "docker compose ps"
+  },
+  "devDependencies": {
+    "nx": "24.1.1"
   }
 }

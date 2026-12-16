@@ -14,18 +14,18 @@ This roadmap tracks every development phase from initial setup to deployment. Ta
 
 ## Phase 1: Project foundation and monorepo setup
 
-- **Objective:** Scaffold each workspace app and shared package so the monorepo builds, runs, and connects to PostgreSQL.
+- **Objective:** Scaffold each workspace app and shared package so the monorepo builds and runs cleanly.
 - **Tasks:**
-  - [ ] Initialize `packages/shared` with TypeScript configuration and shared base types
-  - [ ] Initialize NestJS application in `apps/api` with environment validation and health-check endpoint
-  - [ ] Set up Prisma in `apps/api` and enable the `pgvector` extension in PostgreSQL
-  - [ ] Initialize Angular application in `apps/dashboard`
-  - [ ] Initialize TypeScript/Vite or esbuild setup for `apps/widget`
-  - [ ] Initialize basic static HTML setup in `apps/demo-site`
-  - [ ] Verify root npm Workspace scripts (dev, build, lint, test)
-- **Expected output:** All apps start cleanly locally, `apps/api` connects to PostgreSQL, and `GET /health` responds successfully.
-- **Completion criteria:** Local Docker services run, Prisma connects to Postgres with `pgvector` enabled, and both `api` and `dashboard` run without errors.
-- **Concepts I should learn:** Monorepo workspaces, NestJS module/controller/service basics, Angular standalone components, Prisma ORM initialization, database health checks.
+  - [x] Initialize `packages/shared` with TypeScript configuration and shared base types
+  - [x] Initialize NestJS application in `apps/api` with environment configuration and `GET /api/health` endpoint
+  - [x] Initialize Angular standalone application in `apps/dashboard` with routing and Home page
+  - [x] Initialize TypeScript + `esbuild` setup for `apps/widget`
+  - [x] Initialize ABC Hospital static demo website in `apps/demo-site`
+  - [x] Verify root npm Workspace scripts (install, dev servers, builds, unit/E2E tests)
+  - [ ] Verify Docker Compose (`docker compose config` / `npm run infra:up`) on a machine with Docker installed *(pending: `docker` CLI not available in current environment)*
+- **Expected output:** All apps build, test, and start cleanly locally, and `GET /api/health` responds successfully.
+- **Completion criteria:** Workspace builds and tests pass, `api`, `dashboard`, and `demo-site` serve HTTP requests without errors, and `widget` compiles to `dist/widget.js`. *(Prisma + `pgvector` setup will run when starting database work in Phase 2.)*
+- **Concepts I should learn:** Monorepo workspaces, NestJS module/controller/service basics, Angular standalone components & routing, `esbuild` bundling, Node static HTTP serving.
 
 ---
 
@@ -33,6 +33,7 @@ This roadmap tracks every development phase from initial setup to deployment. Ta
 
 - **Objective:** Allow companies to register and log in while keeping every company's data strictly isolated.
 - **Tasks:**
+  - [ ] Set up Prisma in `apps/api` and enable the `pgvector` extension in PostgreSQL
   - [ ] Define `Organization`, `User`, and initial `Chatbot` models in Prisma schema and run migrations
   - [ ] Implement password hashing (bcrypt or argon2) and JWT authentication in `apps/api`
   - [ ] Implement `POST /auth/register`, `POST /auth/login`, and `GET /auth/me` endpoints
